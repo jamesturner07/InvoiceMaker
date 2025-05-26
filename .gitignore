@@ -1,0 +1,16 @@
+.claude
+dist
+CLAUDE.md
+__pycache__
+AGENTS.md
+.pytest_cache
+.DS_Store
+*.pyc
+*.pyo
+env
+venv
+build
+coverage
+tmp
+invoices/*.pdf
+invoices/*.html

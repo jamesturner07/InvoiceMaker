@@ -1,0 +1,13 @@
+id: INV-0001
+from: James Turner
+to: Acme Co.
+date: 2025-06-02
+tax_rate: 0.07
+lines:
+  - description: Project kick-off and planning
+    quantity: 3
+    unit_price: 120
+  - description: Initial implementation (sprint 1)
+    quantity: 12
+    unit_price: 120
+

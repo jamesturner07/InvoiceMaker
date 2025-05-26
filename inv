@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cmd=${1:-help}
+
+case "$cmd" in
+  list)
+    rg --files invoices | sed 's/^/ - /' || true
+    ;;
+  generate)
+    file=${2:-}
+    if [[ -z "$file" ]]; then
+      echo "Usage: inv generate invoices/<file>.yml" >&2
+      exit 2
+    fi
+    python3 -m invoicemaker.render "$file"
+    ;;
+  validate)
+    python3 -m invoicemaker.validate "${2:-invoices}" || true
+    ;;
+  help|*)
+    cat <<EOF
+InvoiceMaker CLI
+  list                  List invoices
+  generate <file>       Render invoice to dist/
+  validate [dir]        Validate invoice files
+EOF
+    ;;
+esac
+
