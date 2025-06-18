@@ -1,0 +1,10 @@
+[project]
+name = "invoicemaker"
+version = "0.1.0"
+description = "Tiny CLI to render invoices from YAML/JSON"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

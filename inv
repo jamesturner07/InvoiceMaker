@@ -18,13 +18,16 @@ case "$cmd" in
   validate)
     python3 -m invoicemaker.validate "${2:-invoices}" || true
     ;;
+  version)
+    echo "inv v0.1.0"
+    ;;
   help|*)
     cat <<EOF
 InvoiceMaker CLI
   list                  List invoices
   generate <file>       Render invoice to dist/
   validate [dir]        Validate invoice files
+  version               Show version
 EOF
     ;;
 esac
-
