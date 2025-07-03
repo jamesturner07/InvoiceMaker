@@ -19,3 +19,8 @@ Roadmap (rough)
 
 License: MIT (see `LICENSE`).
 
+Quick start
+- `./inv list`
+- `./inv validate invoices`
+- `./inv generate invoices/sample.yml`
+
