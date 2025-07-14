@@ -63,6 +63,8 @@ def _render_html(data: Dict[str, Any]) -> str:
     from_ = esc(str(data.get("from", "")))
     inv_id = esc(str(data.get("id", "invoice")))
 
+    currency = str(data.get("currency", "USD"))
+
     return f"""
 <!doctype html>
 <meta charset='utf-8'>
@@ -80,7 +82,7 @@ th, td {{ border-bottom: 1px solid #eee; padding: 8px; text-align: left; }}
 <div>Date: {issued}</div>
 
 <table>
-  <thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+  <thead><tr><th>Description</th><th>Qty</th><th>Unit ({currency})</th><th>Total ({currency})</th></tr></thead>
   <tbody>
     {items_html}
   </tbody>
@@ -117,4 +119,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
